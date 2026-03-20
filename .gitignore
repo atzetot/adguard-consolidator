@@ -1,0 +1,18 @@
+# Credentials — never commit
+config.yaml
+
+# Generated output
+output/
+
+# Node.js (used locally for SSH deployment, not part of the pipeline)
+node_modules/
+package.json
+package-lock.json
+
+# Temporary scripts
+_*.py
+
+# Python
+__pycache__/
+*.pyc
+venv/
