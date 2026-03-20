@@ -1,0 +1,32 @@
+# AdGuard Consolidator — Configuration Template
+# Copy this file to config.yaml and fill in your values.
+# config.yaml is gitignored — never commit it.
+
+adguard:
+  host: "http://127.0.0.1:auto"   # "auto" discovers the dynamic port at runtime (HAOS)
+                                   # or set a fixed address: "http://192.168.1.x:3000"
+  username: "your-adguard-username"
+  password: "your-adguard-password"
+  new_list_name: "Consolidated Master List"
+
+github:
+  token: "ghp_your_personal_access_token"   # PAT with repo scope
+  owner: "your-github-username"
+  repo: "your-filter-repo"                  # must be a PUBLIC repository
+  branch: "main"
+  file_path: "filters/consolidated.txt"     # path inside the repo
+
+output:
+  local_path: "output/consolidated.txt"     # local copy, gitignored
+
+analysis:
+  target_sites:                             # used only when running without --no-analyze
+    - "https://www.forbes.com"
+    - "https://www.reddit.com"
+    - "https://www.twitch.tv"
+    - "https://www.youtube.com"
+  focus:
+    - cosmetic
+    - network
+    - anti_adblock
+    - cookie_popups
